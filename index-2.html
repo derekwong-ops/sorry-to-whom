@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en" class="lang-en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Who do politicians apologise to? 40 public apologies in the United States, China and Russia, 2011–2026. DIFH2005 group project.">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+<title>Sorry to Whom?</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+/* Layout: a press-room briefing — problem up top, one interactive "seating chart" of 40 apologies, then findings, method, limits. */
+:root{
+  --bg:#f6f8fa; --surface:#ffffff; --ink:#14202b; --ink2:#4a5866; --muted:#7b8794; --rule:#dde3e9;
+  --accent:#0f6f6a; --accent-soft:#e3f1ef; --hero:#13263a; --hero-ink:#eef4f8; --hero-muted:#a9bccb;
+  --us:#2a78d6; --cn:#eb6834; --ru:#1baf7a;
+  --e1:#174a8c; --e2:#4f8fdc; --e3:#9cc0ec; --e4:#dbe7f7; --e1i:#fff; --e2i:#fff; --e3i:#0b0b0b; --e4i:#0b0b0b;
+  --v1:#4a3bb0; --v2:#8c7fe3; --v3:#cfc9f5; --v1i:#fff; --v2i:#fff; --v3i:#0b0b0b;
+  --f-display:"Space Grotesk","Noto Sans TC",system-ui,sans-serif;
+  --f-body:Inter,"Noto Sans TC",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e161e; --surface:#15212c; --ink:#e7eef4; --ink2:#b3c1cd; --muted:#8395a5; --rule:#26384a;
+  --accent:#4fc2b8; --accent-soft:#163a3a; --hero:#0a1520; --hero-ink:#eef4f8; --hero-muted:#93a8b9;
+  --us:#5a9be6; --cn:#f07f4f; --ru:#2fc08b;
+  --e1:#8fbaf0; --e2:#4f8fdc; --e3:#2a5a99; --e4:#1d3550; --e1i:#0b0b0b; --e2i:#0b0b0b; --e3i:#fff; --e4i:#d6e2ee;
+  --v1:#b3a9f2; --v2:#7b6dd8; --v3:#3a3270; --v1i:#0b0b0b; --v2i:#fff; --v3i:#e4e0ff;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e161e; --surface:#15212c; --ink:#e7eef4; --ink2:#b3c1cd; --muted:#8395a5; --rule:#26384a;
+  --accent:#4fc2b8; --accent-soft:#163a3a; --hero:#0a1520; --hero-ink:#eef4f8; --hero-muted:#93a8b9;
+  --us:#5a9be6; --cn:#f07f4f; --ru:#2fc08b;
+  --e1:#8fbaf0; --e2:#4f8fdc; --e3:#2a5a99; --e4:#1d3550; --e1i:#0b0b0b; --e2i:#0b0b0b; --e3i:#fff; --e4i:#d6e2ee;
+  --v1:#b3a9f2; --v2:#7b6dd8; --v3:#3a3270; --v1i:#0b0b0b; --v2i:#fff; --v3i:#e4e0ff;
+  color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6}
+html.lang-en .zh{display:none!important} html.lang-zh .en{display:none!important}
+html.lang-zh body{line-height:1.75}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0}
+h2{font-size:clamp(1.5rem,3.2vw,2.1rem);line-height:1.2}
+h3{font-size:1.1rem}
+p{margin:0}
+.eyebrow{font-size:.75rem;letter-spacing:.09em;text-transform:uppercase;font-weight:600;color:var(--accent)}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* hero */
+.hero{background:var(--hero);color:var(--hero-ink);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.2rem);padding-bottom:2.6rem}
+.hero .wrap{display:grid;gap:1.4rem}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.topbar .eyebrow{color:#7fd1c8}
+.langs{display:flex;border:1px solid #39546d;border-radius:999px;overflow:hidden}
+.langs button{background:none;border:0;color:var(--hero-muted);font:500 .8rem var(--f-body);padding:.35rem .8rem;cursor:pointer}
+.langs button[aria-pressed="true"]{background:#7fd1c8;color:#0b1a24}
+.hero h1{font-size:clamp(2.6rem,7vw,4.6rem);line-height:1;letter-spacing:-.02em}
+.hero h1 .q{color:#7fd1c8}
+.lede{font-size:clamp(1.05rem,2vw,1.25rem);max-width:44rem;color:#d6e2eb}
+.rq{border-left:3px solid #7fd1c8;padding-left:1rem;max-width:46rem;color:var(--hero-ink)}
+.rq b{color:#fff}
+.rq .eyebrow{color:#7fd1c8;display:block;margin-bottom:.2rem}
+.meta{font-size:.85rem;color:var(--hero-muted)}
+
+section.block{padding-block:3.2rem;border-bottom:1px solid var(--rule)}
+.head{display:grid;gap:.5rem;margin-bottom:1.6rem;max-width:48rem}
+.head p{color:var(--ink2)}
+
+/* problems */
+.probs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.6rem}
+.prob{border-top:2px solid var(--ink);padding-top:.9rem;display:grid;gap:.45rem;min-width:0}
+.prob .tag{font-family:var(--f-mono);font-size:.78rem;color:var(--muted)}
+.prob .fix{font-size:.92rem;color:var(--ink2)}
+.prob .fix b{color:var(--accent)}
+
+/* explorer */
+.explorer{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:1.4rem;display:grid;gap:1.1rem}
+.lenses{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.lenses .lbl{font-size:.82rem;color:var(--muted);margin-right:.3rem}
+.lens{font:500 .9rem var(--f-body);border:1px solid var(--rule);background:var(--bg);color:var(--ink);padding:.45rem .9rem;border-radius:999px;cursor:pointer}
+.lens[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.claim{font-family:var(--f-display);font-size:clamp(1.15rem,2.4vw,1.45rem);line-height:1.35;max-width:52rem}
+.claim small{display:inline-block;font:500 .72rem var(--f-body);letter-spacing:.06em;text-transform:uppercase;background:var(--accent-soft);color:var(--accent);padding:.15rem .5rem;border-radius:4px;vertical-align:middle;margin-left:.4rem}
+.legend{display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;font-size:.85rem;color:var(--ink2)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:.4rem;vertical-align:-1px}
+.legend i.dash{background:transparent!important;border:2px dashed var(--muted)}
+.grid{display:grid;gap:.7rem}
+.row{display:grid;grid-template-columns:7.5rem 1fr 3.2rem;align-items:center;gap:.8rem}
+.row .cname{font-weight:600;display:flex;align-items:center;gap:.45rem}
+.row .cname i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.tiles{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:3px;min-width:0}
+.tile{aspect-ratio:1/1;max-width:100%;border:0;border-radius:6px;cursor:pointer;font:500 .68rem var(--f-mono);display:flex;align-items:center;justify-content:center;position:relative;transition:transform .15s}
+.tile:hover{transform:translateY(-2px)}
+.tile[aria-pressed="true"]{outline:3px solid var(--ink);outline-offset:2px}
+.tile.dashed{box-shadow:inset 0 0 0 2px var(--muted)}
+.row .count{font-family:var(--f-mono);font-size:.85rem;color:var(--ink2);font-variant-numeric:tabular-nums}
+.detail{border-top:1px solid var(--rule);padding-top:1rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem 2rem}
+.detail .who{font-family:var(--f-display);font-size:1.2rem}
+.detail dl{display:grid;grid-template-columns:auto 1fr;gap:.25rem .9rem;margin:0;font-size:.9rem}
+.detail dt{color:var(--muted)} .detail dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.chip{display:inline-block;font:500 .75rem var(--f-mono);padding:.1rem .45rem;border-radius:4px;border:1px solid var(--rule);color:var(--ink2)}
+.tablewrap{overflow-x:auto}
+details summary{cursor:pointer;color:var(--ink2);font-size:.9rem}
+table{border-collapse:collapse;width:100%;font-size:.85rem;margin-top:.6rem}
+th,td{text-align:left;padding:.45rem .6rem;border-bottom:1px solid var(--rule);vertical-align:top}
+th{color:var(--muted);font-weight:500}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+
+/* timeline */
+.tl{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:1rem 1.2rem}
+.tl svg{display:block;width:100%;height:auto}
+.tl text{fill:var(--ink2);font:12px var(--f-body)}
+.tl .yr{fill:var(--ink2);font:12px var(--f-mono)}
+.tl line{stroke:var(--rule)}
+.tl .sq{cursor:pointer;transition:opacity .15s}.tl .sq:hover{opacity:.75}
+.tl .base{stroke:var(--ink2);stroke-width:1}
+.tl .n{fill:var(--muted);font:500 12px var(--f-mono)}
+.tl .ann{fill:var(--ink);font:600 13px var(--f-body)}.tl .ann2{fill:var(--ink2);font:12px var(--f-body)}
+.tl .lead{stroke:var(--ink2);stroke-width:1;fill:none}
+.tl .legend{margin-bottom:.6rem}.tlhint{color:var(--muted);margin-left:auto}
+.tlscroll{overflow-x:auto}.tlscroll svg{min-width:640px}
+.tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:.8rem;padding:.4rem .6rem;border-radius:6px;max-width:260px;z-index:20;line-height:1.4}
+
+/* findings */
+.finds{display:grid;gap:1.2rem}
+.find{display:grid;grid-template-columns:11rem 1fr;gap:1.4rem;padding:1.2rem 0;border-top:1px solid var(--rule)}
+.find .big{font-family:var(--f-display);font-size:2.3rem;white-space:nowrap;line-height:1;color:var(--accent)}
+.find .big span{display:block;white-space:normal;font:500 .78rem var(--f-body);color:var(--muted);margin-top:.35rem;letter-spacing:.02em}
+.find h3{margin-bottom:.4rem;font-size:1.2rem}
+.find p{color:var(--ink2);max-width:44rem}
+.find .pending{font-size:.82rem;color:var(--muted);margin-top:.4rem}
+.voice{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;margin-top:.6rem}
+.voice ul{margin:0;padding-left:1.1rem;color:var(--ink2);font-size:.93rem}
+.voice h4{margin:0 0 .3rem;font:600 .92rem var(--f-body)}
+
+/* method */
+.steps{display:grid;gap:0}
+.step{display:grid;grid-template-columns:2.2rem 1fr 1fr 1fr;gap:1rem;padding:.9rem 0;border-top:1px solid var(--rule);font-size:.92rem}
+.step .n{font-family:var(--f-mono);color:var(--accent);font-weight:500}
+.step h4{margin:0;font:600 .95rem var(--f-body)}
+.step .tool{color:var(--ink2)} .step .chk{color:var(--ink2)}
+.steph{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;border-top:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:2rem}
+.two ul,.two ol{margin:.5rem 0 0;padding-left:1.1rem;color:var(--ink2);font-size:.93rem;display:grid;gap:.35rem}
+.fill{margin-top:.8rem;border:1.5px dashed var(--muted);border-radius:6px;padding:.6rem .8rem;font-size:.88rem;color:var(--ink2)}
+.seemiss .col h3{margin-bottom:.5rem}
+.todo{list-style:none;padding-left:0!important}
+.todo li::before{content:"☐ ";color:var(--accent)}
+.refs{font-size:.85rem;color:var(--ink2);padding-left:0;list-style:none;display:grid;gap:.5rem}
+.refs li{padding-left:1.6rem;text-indent:-1.6rem;overflow-wrap:anywhere}
+footer{padding-block:2rem;color:var(--muted);font-size:.82rem}
+
+@media (max-width:720px){
+  .row{grid-template-columns:1fr;gap:.3rem}.row .count{display:none}
+  .tiles{gap:3px;grid-template-columns:repeat(9,minmax(0,1fr))}.tile{font-size:.55rem;border-radius:4px;min-width:0;overflow:hidden}
+  .detail,.voice,.two{grid-template-columns:1fr}
+  .find{grid-template-columns:1fr;gap:.5rem}
+  .step{grid-template-columns:1.6rem 1fr}.step .tool,.step .chk{grid-column:2}
+  .steph{display:none}
+}
+@media (prefers-reduced-motion:reduce){.tile{transition:none}}
+</style>
+</head>
+<body>
+
+
+<header class="hero">
+  <div class="wrap">
+    <div class="topbar">
+      <span class="eyebrow">DIFH2005 · <span class="en">Group project output</span><span class="zh">小組專題成品</span></span>
+      <div class="langs" role="group" aria-label="Language">
+        <button id="btn-en" aria-pressed="true">English</button><button id="btn-zh" aria-pressed="false">中文</button>
+      </div>
+    </div>
+    <h1><span class="en">Sorry <span class="q">to whom?</span></span><span class="zh">對不起，<span class="q">向誰說？</span></span></h1>
+    <p class="lede"><span class="en">40 public apologies by politicians in the United States, China and Russia, 2011–2026. We mapped who each apology was said to, how it reached the public, and how much of it anyone can still read.</span><span class="zh">美國、中國、俄羅斯政治人物在 2011–2026 年間的 40 篇公開道歉。我們整理了每篇道歉向誰說、怎樣傳到公眾，以及今天還能讀到多少。</span></p>
+    <div class="rq"><span class="eyebrow"><span class="en">Research question</span><span class="zh">研究問題</span></span>
+      <span class="en">When politicians in the United States, China and Russia apologise in public, <b>who do they apologise to</b>, <b>in whose voice</b>, and <b>how much of the apology reaches the public record</b>?</span>
+      <span class="zh">美國、中國和俄羅斯的政治人物公開道歉時，<b>向誰道歉</b>、<b>用甚麼身份說話</b>，以及<b>有多少內容留在公開紀錄</b>？</span></div>
+    <p class="meta"><span class="en">Group members: ____________ · Submitted 30 November 2026</span><span class="zh">組員：____________ · 2026 年 11 月 30 日提交</span></p>
+  </div>
+</header>
+
+<main>
+<section class="block"><div class="wrap">
+  <div class="head"><span class="eyebrow"><span class="en">The problem</span><span class="zh">要解決的問題</span></span>
+    <h2><span class="en">Comparing apologies across countries goes wrong in three ways</span><span class="zh">跨國比較道歉，有三個常見的錯</span></h2>
+    <p><span class="en">Our proposal compared “Chinese” and “foreign” public figures. Feedback showed that design hid three problems. This site is built to fix them.</span><span class="zh">我們的計劃書原本比較「中國」和「外國」公眾人物。老師的意見令我們發現，這個設計藏著三個問題。這個網站就是為了解決它們而做的。</span></p></div>
+  <div class="probs">
+    <div class="prob"><span class="tag">Problem A</span><h3><span class="en">The groups were too broad</span><span class="zh">分組太闊</span></h3>
+      <p><span class="en">Stars, companies and officials from many countries were mixed, so any difference could come from job, language or country.</span><span class="zh">明星、企業、官員和不同國家混在一起，所以任何差異都可能來自職業、語言或國家。</span></p>
+      <p class="fix"><b><span class="en">Fix:</span><span class="zh">解決：</span></b> <span class="en">politicians only, three countries (US 18 · China 10 · Russia 12 texts).</span><span class="zh">只選政治人物，三個國家（美 18 · 中 10 · 俄 12 篇）。</span></p></div>
+    <div class="prob"><span class="tag">Problem B</span><h3><span class="en">The record is uneven</span><span class="zh">紀錄不平均</span></h3>
+      <p><span class="en">Some apologies survive as full transcripts, others only as a video or someone else’s report. Counting words would compare unlike things.</span><span class="zh">有些道歉有完整講稿，有些只剩影片或別人的轉述。直接數字詞，等於拿不同的東西來比。</span></p>
+      <p class="fix"><b><span class="en">Fix:</span><span class="zh">解決：</span></b> <span class="en">label every text by how much of it we hold, and show it.</span><span class="zh">為每篇標明我們有多少內容，並把它展示出來。</span></p></div>
+    <div class="prob"><span class="tag">Problem C</span><h3><span class="en">A keyword finds “sorry”, not the listener</span><span class="zh">關鍵詞找到「對不起」，找不到聽的人</span></h3>
+      <p><span class="en">Searching for “apologise” or 道歉 says nothing about who the apology faces, and misses regret said without the word.</span><span class="zh">搜尋 apologise 或「道歉」，看不出道歉面向誰，也會漏掉沒有用這個詞的悔意。</span></p>
+      <p class="fix"><b><span class="en">Fix:</span><span class="zh">解決：</span></b> <span class="en">code the addressee and the voice by hand, then check the coding.</span><span class="zh">人手為「道歉對象」和「人稱」編碼，再核對編碼。</span></p></div>
+  </div>
+</div></section>
+
+<section class="block" id="explore"><div class="wrap">
+  <div class="head"><span class="eyebrow"><span class="en">Explore the corpus</span><span class="zh">瀏覽語料</span></span>
+    <h2><span class="en">40 apologies, one square each</span><span class="zh">40 篇道歉，每格一篇</span></h2>
+    <p><span class="en">Switch the lens to colour the same 40 texts in a different way. Select a square to see the source.</span><span class="zh">切換角度，用不同顏色看同一批 40 篇文本。點選任何一格，可以看到資料來源。</span></p></div>
+  <div class="explorer">
+    <div class="lenses" role="group" aria-label="Lens">
+      <span class="lbl"><span class="en">Colour by</span><span class="zh">顏色代表</span></span>
+      <button class="lens" id="lens-evidence" data-lens="evidence" aria-pressed="true"><span class="en">Evidence we hold</span><span class="zh">我們有多少原文</span></button>
+      <button class="lens" id="lens-format" data-lens="format" aria-pressed="false"><span class="en">How it reached the public</span><span class="zh">如何傳到公眾</span></button>
+      <button class="lens" id="lens-addressee" data-lens="addressee" aria-pressed="false"><span class="en">Who it was said to</span><span class="zh">向誰道歉</span></button>
+    </div>
+    <p class="claim" id="claim"></p>
+    <div class="legend" id="legend"></div>
+    <div class="grid" id="grid"></div>
+    <div class="detail" id="detail"></div>
+    <details><summary><span class="en">Show all 40 as a table</span><span class="zh">以表格顯示全部 40 篇</span></summary><div class="tablewrap"><table id="table"></table></div></details>
+  </div>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <div class="head"><span class="eyebrow"><span class="en">When</span><span class="zh">時間</span></span>
+    <h2><span class="en">Sixteen years of apologies</span><span class="zh">十六年的道歉</span></h2>
+    <p><span class="en">Two Russian apologies fell on the same day, 27 March 2018, after the Kemerovo mall fire: the governor apologised to Putin, and his deputy knelt before the crowd.</span><span class="zh">2018 年 3 月 27 日克麥羅沃商場火災後，同一天出現兩個俄羅斯道歉：州長向普京道歉，副州長則跪在群眾面前。</span></p></div>
+  <div class="tl"><div class="legend"><span><i style="background:var(--us)"></i><span class="en">United States</span><span class="zh">美國</span></span><span><i style="background:var(--cn)"></i><span class="en">China</span><span class="zh">中國</span></span><span><i style="background:var(--ru)"></i><span class="en">Russia</span><span class="zh">俄羅斯</span></span><span class="tlhint"><span class="en">One square = one apology. Select a square to open it.</span><span class="zh">每一格 = 一篇道歉。點選可打開。</span></span></div><div class="tlscroll"><svg id="tl" viewBox="0 0 900 370" role="img" aria-label="Apologies per year, 2011 to 2026, one square each, coloured by country"></svg></div></div>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <div class="head"><span class="eyebrow"><span class="en">What we found</span><span class="zh">研究發現</span></span>
+    <h2><span class="en">Four patterns</span><span class="zh">四個模式</span></h2></div>
+  <div class="finds">
+    <div class="find"><div class="big">44 · 40 · 0<span class="en">% with a full text: US (8/18) · China (4/10) · Russia (0/12)</span><span class="zh">有全文的百分比：美（8/18）· 中（4/10）· 俄（0/12）</span></div>
+      <div><h3><span class="en">The apology record itself is uneven</span><span class="zh">道歉紀錄本身就不平均</span></h3>
+      <p><span class="en">Four of the twelve Russian apologies are known only because someone else reported them: a resident, the Serbian president, colleagues at a closed UN meeting, and a Kremlin readout written in the third person. When an apology is not written down, it is harder to hold anyone to it. The format is part of the apology.</span><span class="zh">俄羅斯 12 篇道歉中，有 4 篇只因為別人轉述才為人所知：一位居民、塞爾維亞總統、聯合國閉門會議的同事，以及克里姆林宮用第三人稱寫的通話紀錄。道歉沒有寫下來，就更難要求講者負責。形式本身就是道歉的一部分。</span></p></div></div>
+    <div class="find"><div class="big">5 / 12<span class="en">Russian apologies face a person with power</span><span class="zh">俄羅斯道歉面向有權力的人</span></div>
+      <div><h3><span class="en">Who the apology faces</span><span class="zh">道歉面向誰</span></h3>
+      <p><span class="en">27 of 28 US and Chinese apologies face the public or the victims. The one exception, Governor Ferguson (US16), apologised to his own staff in a Zoom call that later leaked. In Russia, two apologies face upward (Governor Tuleyev to Putin; a former Ingush official to Kadyrov) and three face outward (Putin to the presidents of Serbia and Azerbaijan).</span><span class="zh">美國和中國 28 篇道歉中，有 27 篇面向公眾或受害者。唯一例外是華盛頓州州長費格森（US16），他在一個後來被洩露的 Zoom 會議中向自己的下屬道歉。俄羅斯有兩篇向上（州長圖列耶夫向普京；前印古什官員向卡德羅夫），三篇向外（普京向塞爾維亞和阿塞拜疆總統）。</span></p>
+      <p><span class="en"><b>One apology, two records.</b> Putin apologised to Aliyev twice for the same crash. In December 2024 it reached the public only as a Kremlin readout in the third person (RU09). In October 2025 he said it to Aliyev’s face, on camera, admitted the role of Russian air defence and promised compensation (RU12). The same apology moved from a second-hand readout to the public record.</span><span class="zh"><b>同一個道歉，兩種紀錄。</b>普京為同一宗墜機兩次向阿利耶夫道歉。2024 年 12 月，公眾只看到克里姆林宮用第三人稱寫的通話紀錄（RU09）。2025 年 10 月，他在鏡頭前當面道歉，承認俄羅斯防空系統的角色，並承諾賠償（RU12）。同一個道歉，由轉述紀錄變成公開紀錄。</span></p>
+      <p class="pending"><span class="en">Hand check on a random 20% sample: 100% agreement. The sample held no upward, outward or inward cases, so those 6 texts still need a targeted check.</span><span class="zh">20% 隨機樣本人手核對：一致率 100%。樣本中沒有向上、向外或向內的個案，所以這 6 篇仍需要專門核對。</span></p></div></div>
+    <div class="find"><div class="big">I / we<span class="en">the voice of the apology</span><span class="zh">道歉的人稱</span></div>
+      <div><h3><span class="en">“I” or “my office”</span><span class="zh">「我」還是「我的職位」</span></h3>
+      <p><span class="en">US politicians tend to say “I”, often mixed with self-defence. Chinese officials more often speak for an office or a government.</span><span class="zh">美國政治人物多說「我」，而且常夾雜自辯。中國官員較多代表職位或政府說話。</span></p>
+      <div class="voice"><div><h4><span class="en">United States</span><span class="zh">美國</span></h4><ul>
+        <li><span class="en">Trump (US03) apologised, then attacked his opponent in the same video.</span><span class="zh">特朗普（US03）道歉後，在同一段影片攻擊對手。</span></li>
+        <li><span class="en">Cuomo (US10) mixed apology with denial.</span><span class="zh">葛謨（US10）一邊道歉一邊否認。</span></li>
+        <li><span class="en">Cruz (US09) first said the trip was his daughters’ request.</span><span class="zh">克魯茲（US09）起初說旅行是女兒的要求。</span></li>
+        <li><span class="en">Jay Jones (US11) said “I am ashamed, I am embarrassed, and I’m sorry”, then attacked his opponent in the same debate.</span><span class="zh">Jay Jones（US11）在辯論中說「我感到羞愧、尷尬，我很抱歉」，然後隨即攻擊對手。</span></li></ul></div>
+        <div><h4><span class="en">China</span><span class="zh">中國</span></h4><ul>
+        <li><span class="en">Xinyu’s mayor (CN03) apologised on behalf of the city government.</span><span class="zh">新余市長（CN03）代表市政府道歉。</span></li>
+        <li><span class="en">Hubei’s governor (CN02) said 痛心、內疚、自責 but never 道歉.</span><span class="zh">湖北省長（CN02）說痛心、內疚、自責，但沒有說「道歉」。</span></li>
+        <li><span class="en">Tsai Ing-wen (CN07) apologised to Indigenous peoples on behalf of the government.</span><span class="zh">蔡英文（CN07）代表政府向原住民族道歉。</span></li></ul></div></div>
+      <p class="pending"><span class="en">Pattern from reading notes. Step 3 coding will test it on all 40 texts.</span><span class="zh">來自閱讀筆記的模式，第 3 步編碼會用全部 40 篇測試。</span></p></div></div>
+    <div class="find"><div class="big">sorry, but<span class="en">apologising for the manner, not the act</span><span class="zh">為方式道歉，不為行為道歉</span></div>
+      <div><h3><span class="en">Half-apologies appear in all three countries</span><span class="zh">三個國家都有「半個道歉」</span></h3>
+      <p><span class="en">Several speakers say sorry for how something looked, while keeping what they did. This shows up in all three groups, so it is not tied to one political system.</span><span class="zh">有幾位講者只為事情「看起來」怎樣道歉，卻保留自己做過的事。三組文本都有這種情況，所以不只屬於某一種政治制度。</span></p>
+      <div class="voice"><div><h4><span class="en">Russia</span><span class="zh">俄羅斯</span></h4><ul>
+        <li><span class="en">Governor Fedorishchev (RU10) apologised “for the form of delivery, but the substance remains the substance”, and kept the dismissal.</span><span class="zh">州長費多里謝夫（RU10）說「為表達方式道歉，但本質仍然是本質」，並維持解僱決定。</span></li>
+        <li><span class="en">Deputy minister Uraikin (RU11) blamed “continuous tension” and said “we didn’t understand each other”, sharing the blame with the volunteers.</span><span class="zh">副部長烏萊金（RU11）歸咎於「持續的壓力」，又說「我們互相誤解了」，把責任分給義工。</span></li></ul></div>
+        <div><h4><span class="en">United States</span><span class="zh">美國</span></h4><ul>
+        <li><span class="en">Senator Ernst (US15) posted a sarcastic “sincere apology” filmed in a cemetery, standing by her words.</span><span class="zh">參議員恩斯特（US15）在墓地拍了一段諷刺性的「真誠道歉」影片，堅持自己的說法。</span></li>
+        <li><span class="en">Bob Brooks (US18) apologised for “a few stupid things” without naming them.</span><span class="zh">Bob Brooks（US18）為「一些愚蠢的東西」道歉，卻沒有說明是甚麼。</span></li></ul>
+        <h4 style="margin-top:.6rem"><span class="en">China</span><span class="zh">中國</span></h4><ul>
+        <li><span class="en">Carrie Lam (CN06) apologised but did not withdraw the bill.</span><span class="zh">林鄭月娥（CN06）道歉，但沒有撤回條例草案。</span></li></ul></div></div>
+      <p class="pending"><span class="en">Pattern from reading notes, added after the new materials. To be tested with the “responsibility” and “shifting blame” codes.</span><span class="zh">加入新材料後從閱讀筆記看到的模式，會用「承擔責任」和「推卸責任」編碼測試。</span></p></div></div>
+  </div>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <div class="head"><span class="eyebrow"><span class="en">How we did it</span><span class="zh">研究方法</span></span>
+    <h2><span class="en">Five steps, each with a tool and a check</span><span class="zh">五個步驟，每步都有工具和檢查</span></h2></div>
+  <div class="steps">
+    <div class="step steph"><span></span><span class="en">Step</span><span class="zh">步驟</span><span class="en">Tool</span><span class="zh">工具</span><span class="en">How we check it</span><span class="zh">如何檢查</span></div>
+    <div class="step"><span class="n">1</span><h4><span class="en">Collect and label 40 texts</span><span class="zh">收集及標記 40 篇</span></h4><span class="tool"><span class="en">Web search, Claude (AI assistant), Excel</span><span class="zh">網上搜尋、Claude（AI 助手）、Excel</span></span><span class="chk"><span class="en">A member opens every link and confirms speaker, date and status</span><span class="zh">組員打開每條連結，確認講者、日期和狀態</span></span></div>
+    <div class="step"><span class="n">2</span><h4><span class="en">Keyword search in each language</span><span class="zh">各語言關鍵詞搜尋</span></h4><span class="tool">sorry / apologise · 道歉 致歉 歉意 · извин- прощени-</span><span class="chk"><span class="en">Read every hit in its sentence; drop non-apologies</span><span class="zh">每個結果放回句子讀，刪去不是道歉的</span></span></div>
+    <div class="step"><span class="n">3</span><h4><span class="en">Code meaning: addressee, voice, responsibility, emotion, blame, repair</span><span class="zh">按意思編碼：對象、人稱、責任、情感、推責、補救</span></h4><span class="tool"><span class="en">Coding sheet (Excel)</span><span class="zh">編碼表（Excel）</span></span><span class="chk"><span class="en">Hand check on a random 20%</span><span class="zh">隨機抽 20% 人手核對</span></span></div>
+    <div class="step"><span class="n">4</span><h4><span class="en">Count and visualise</span><span class="zh">計算及可視化</span></h4><span class="tool"><span class="en">COUNTIFS, this website</span><span class="zh">COUNTIFS、本網站</span></span><span class="chk"><span class="en">Recount two charts by hand</span><span class="zh">人手重數兩個圖表</span></span></div>
+    <div class="step"><span class="n">5</span><h4><span class="en">Close reading: one text per country</span><span class="zh">細讀：每國一篇</span></h4><span class="tool">US10 Cuomo · CN06 林鄭月娥 · RU01 Tuleyev</span><span class="chk"><span class="en">Quote only from the original, with link</span><span class="zh">只引用原文，附連結</span></span></div>
+  </div>
+  <div class="two">
+    <div><h3><span class="en">Validation</span><span class="zh">核對步驟</span></h3><ol>
+      <li><span class="en">Randomly pick 8 of 40 texts (20%), at least two per country.</span><span class="zh">隨機抽 8 篇（20%），每國最少 2 篇。</span></li>
+      <li><span class="en">A member codes them by hand without seeing the first-pass labels.</span><span class="zh">組員在看不到初步標籤的情況下，用人手編碼。</span></li>
+      <li><span class="en">Compare with the first-pass labels, record the agreement rate, and discuss every disagreement.</span><span class="zh">與初步標籤比較，記錄一致率，逐一討論分歧。</span></li>
+      <li><span class="en">Low agreement on a code → redefine it and recode all 40.</span><span class="zh">某編碼一致率低 → 重新定義，再為 40 篇重新編碼。</span></li></ol>
+      <div class="fill"><span class="en"><b>Result:</b> agreement 100% (24 of 24 codes match) on 8 randomly sampled texts. No codes changed. Caution: all 8 sampled texts face the public, so the rarer “upward”, “outward” and “inward” codes were not tested by this sample.</span><span class="zh"><b>結果：</b>8 篇隨機樣本一致率 100%（24 個編碼全部一致），沒有修改編碼。注意：抽中的 8 篇全部面向公眾，所以較少見的「向上」、「向外」、「向內」編碼未被這次樣本測試。</span></div></div>
+    <div><h3><span class="en">Three languages</span><span class="zh">三種語言</span></h3><ul>
+      <li><span class="en"><b>Code the original.</b> The wording is what we study, so translation should not decide a code.</span><span class="zh"><b>用原文編碼。</b>我們研究的是用字，所以不應讓翻譯決定編碼。</span></li>
+      <li><span class="en"><b>English versions are a check,</b> not the data.</span><span class="zh"><b>英文版只作核對，</b>不是數據。</span></li>
+      <li><span class="en"><b>Chinese:</b> simplified and traditional converted to one script before searching.</span><span class="zh"><b>中文：</b>搜尋前把簡繁體轉成同一種。</span></li>
+      <li><span class="en"><b>Russian:</b> machine translation only to locate passages; each coded passage checked against an English press report and marked lower confidence.</span><span class="zh"><b>俄文：</b>機器翻譯只用來找段落；每段編碼都對照英文報道，並標為可信度較低。</span></li></ul></div>
+  </div>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <div class="head"><span class="eyebrow"><span class="en">Seen and missed</span><span class="zh">看到與漏掉</span></span>
+    <h2><span class="en">What the digital method showed, and what it missed</span><span class="zh">數碼方法看到了甚麼，又漏了甚麼</span></h2></div>
+  <div class="two seemiss">
+    <div class="col"><h3><span class="en">Helped us see</span><span class="zh">幫我們看到</span></h3><ul>
+      <li><span class="en">The evidence gap, at a glance, once every text carried a status label.</span><span class="zh">每篇都有狀態標籤後，證據缺口一眼就看到。</span></li>
+      <li><span class="en">The direction of apology, as a count we can check instead of a few memorable stories.</span><span class="zh">道歉方向變成可以核對的數字，不再只是幾個印象深刻的故事。</span></li>
+      <li><span class="en">Same-day pairs: sorting by date put RU01 and RU02 side by side.</span><span class="zh">同一天的一對：按日期排序後，RU01 和 RU02 排在一起。</span></li>
+      <li><span class="en">Repeat apologies: grouping by speaker and listener linked RU09 and RU12, the same apology made twice.</span><span class="zh">重複的道歉：按講者和對象分組後，發現 RU09 和 RU12 是同一個道歉說了兩次。</span></li></ul></div>
+    <div class="col"><h3><span class="en">Made easy to miss</span><span class="zh">容易漏掉</span></h3><ul>
+      <li><span class="en">Regret with no apology word (CN02).</span><span class="zh">有悔意但沒有道歉詞（CN02）。</span></li>
+      <li><span class="en">Apology with no words at all: kneeling (RU02).</span><span class="zh">完全沒有言語的道歉：下跪（RU02）。</span></li>
+      <li><span class="en">Third-person readouts (RU09), where “I” and “we” counts do not fit.</span><span class="zh">第三人稱的通話紀錄（RU09），不適合數「我」和「我們」。</span></li>
+      <li><span class="en">Sarcasm. Ernst’s video (US15) contains “sincerely apologize”, so a keyword search counts it as an apology.</span><span class="zh">諷刺。恩斯特的影片（US15）有「sincerely apologize」，關鍵詞搜尋會把它當成真正的道歉。</span></li>
+      <li><span class="en">Sincerity. A text shows what was said, never what was felt.</span><span class="zh">真誠程度。文本只顯示說了甚麼，不能顯示心裏想甚麼。</span></li></ul></div>
+  </div>
+  <div class="two">
+    <div><h3><span class="en">Limits</span><span class="zh">限制</span></h3><ul>
+      <li><span class="en">10–18 texts per country cannot stand for a political culture; these are patterns to test.</span><span class="zh">每國 10–18 篇不能代表整個政治文化，這些只是有待測試的模式。</span></li>
+      <li><span class="en">The groups are now uneven (US 18 · China 10 · Russia 12), so we compare shares, not raw counts. Six of the eight new US texts are from 2025–2026, which tilts the US group toward recent years.</span><span class="zh">三組數量現在不平均（美 18 · 中 10 · 俄 12），所以我們比較百分比，不比較原本數字。8 篇新美國文本中有 6 篇來自 2025–2026 年，令美國組偏向近年。</span></li>
+      <li><span class="en">Russian evidence is weakest and depends on translation.</span><span class="zh">俄羅斯的證據最弱，而且依賴翻譯。</span></li>
+      <li><span class="en">RU08 is a scientist leading a UN delegation, not a politician; we test results without it.</span><span class="zh">RU08 的講者是帶領聯合國代表團的科學家，不是政治人物；我們會測試去掉它後的結果。</span></li>
+      <li><span class="en">“China” joins three systems; ten texts are too few to split them.</span><span class="zh">「中國」包含三種制度，10 篇太少，不能分開比較。</span></li></ul></div>
+    <div><h3><span class="en">Still to do</span><span class="zh">待辦</span></h3><ul class="todo">
+      <li><span class="en">Chinese original of Tsai’s 2018 speech (CN08)</span><span class="zh">蔡英文 2018 年講稿中文原文（CN08）</span></li>
+      <li><span class="en">kremlin.ru transcripts for RU01, RU09 and RU12</span><span class="zh">RU01、RU09 和 RU12 的 kremlin.ru 紀錄</span></li>
+      <li><span class="en">Exact dates for US13, US16 and US18</span><span class="zh">核實 US13、US16 和 US18 的準確日期</span></li>
+      <li><span class="en">Check the files for CN04 and CN05</span><span class="zh">核對 CN04 和 CN05 的文件</span></li>
+      <li><span class="en">Hand-check the 6 non-public cases (RU01, RU06, RU07, RU09, RU12, US16)</span><span class="zh">人手核對 6 篇非面向公眾的個案（RU01、RU06、RU07、RU09、RU12、US16）</span></li></ul></div>
+  </div>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <div class="head"><span class="eyebrow"><span class="en">AI use and sources</span><span class="zh">AI 使用和資料來源</span></span>
+    <h2><span class="en">How we used AI</span><span class="zh">我們如何使用 AI</span></h2>
+    <p><span class="en">We used Claude, an AI assistant, to search for candidate texts, draft the corpus spreadsheet, suggest first-pass labels and build this site. A group member then checked a random 20% of the labels by hand (see Validation). The AI did not decide the findings. Every link was opened by a group member. Texts the AI could not find in full are labelled “quotes”, “video” or “to find”, never filled in.</span><span class="zh">我們使用 AI 助手 Claude 搜尋可能的文本、草擬語料試算表、建議初步標籤和製作本網站。之後由組員用人手核對隨機抽出的 20% 標籤（見「核對步驟」）。研究發現不是由 AI 決定的。每條連結都由組員親自打開。AI 找不到全文的文本，一律標為「只有引述」、「影片」或「待找」，從不自行補上。</span></p></div>
+  <ul class="refs">
+    <li>Benoit, W. L. (1995). <i>Accounts, excuses, and apologies: A theory of image restoration strategies</i>. State University of New York Press.</li>
+    <li>Kampf, Z. (2009). Public (non-)apologies: The discourse of minimal commitment. <i>Journal of Pragmatics, 41</i>(11), 2257–2270.</li>
+    <li>Lazare, A. (2004). <i>On apology</i>. Oxford University Press.</li>
+    <li>The Moscow Times. (n.d.). <i>Never apologize: A Russian bureaucrat’s creed</i>. https://themoscowtimes.com/articles/never-apologize-a-russian-bureaucrats-creed-60999</li>
+    <li><span class="en">All 40 primary sources: select any square above, or open the table.</span><span class="zh">全部 40 個原始來源：點選上方任何一格，或打開表格。</span></li>
+  </ul>
+</div></section>
+</main>
+<footer><div class="wrap">DIFH2005 Digital Humanities Methodologies · <span class="en">Group project, 2026</span><span class="zh">小組專題，2026</span></div></footer>
+<div class="tip" id="tip" hidden></div>
+
+<script>
+const DATA=[{"id": "US01", "c": "USA", "reg": "USA", "date": "2011-06-06", "who": "Anthony Weiner", "post": "US Representative", "ev": "Sexting scandal", "evz": "不雅短訊醜聞", "fmtx": "Press conference", "lang": "English", "link": "https://m.washingtontimes.com/blog/watercooler/2011/jun/6/weiner-owning-everything/", "ostat": "Full", "estat": "Full", "elink": "", "note": "Includes Q&A", "evidence": "full", "format": "spoken", "addressee": "public"}, {"id": "US02", "c": "USA", "reg": "USA", "date": "2014-01-09", "who": "Chris Christie", "post": "Governor of New Jersey", "ev": "Bridge lane closures (Bridgegate)", "evz": "封橋醜聞", "fmtx": "Press conference", "lang": "English", "link": "https://transcripts.cnn.com/show/lvab/date/2014-01-09/segment/01", "ostat": "Full", "estat": "Full", "elink": "", "note": "Transcript in 2 parts: segment/01 and segment/02", "evidence": "full", "format": "spoken", "addressee": "public"}, {"id": "US03", "c": "USA", "reg": "USA", "date": "2016-10-07", "who": "Donald Trump", "post": "Presidential candidate", "ev": "Access Hollywood tape", "evz": "《走進好萊塢》錄音", "fmtx": "Video statement", "lang": "English", "link": "https://rollcall.com/factbase/trump/transcript/donald-trump-vlog-apology-access-hollywood-tape-october-7-2016/", "ostat": "Full", "estat": "Full", "elink": "", "note": "Apology plus attack on opponent", "evidence": "full", "format": "spoken", "addressee": "public"}, {"id": "US04", "c": "USA", "reg": "USA", "date": "2017-11-16", "who": "Al Franken", "post": "US Senator", "ev": "Groping allegation", "evz": "性騷擾指控", "fmtx": "Written statement", "lang": "English", "link": "https://www.cbsnews.com/minnesota/news/franken-releases-full-apology-theres-no-excuse", "ostat": "Full", "estat": "Full", "elink": "", "note": "Second, longer statement on same day", "evidence": "full", "format": "written", "addressee": "public"}, {"id": "US05", "c": "USA", "reg": "USA", "date": "2019-02-01", "who": "Ralph Northam", "post": "Governor of Virginia", "ev": "Racist yearbook photo", "evz": "種族歧視畢業冊照片", "fmtx": "Written statement", "lang": "English", "link": "https://www.dailysignal.com/2019/02/01/in-med-school-yearbook-virginia-gov-northams-page-includes-photo-of-men-in-blackface-kkk-robe/", "ostat": "Full", "estat": "Full", "elink": "", "note": "Later partly withdrew the admission", "evidence": "full", "format": "written", "addressee": "public"}, {"id": "US06", "c": "USA", "reg": "USA", "date": "2019-02-11", "who": "Ilhan Omar", "post": "US Representative", "ev": "Tweets seen as antisemitic", "evz": "被指反猶推文", "fmtx": "Written statement", "lang": "English", "link": "https://www.npr.org/2019/02/11/693480995/house-democrats-urge-party-leaders-to-condemn-anti-semitism", "ostat": "Likely full", "estat": "Likely full", "elink": "", "note": "Statement posted after party leaders' pressure", "evidence": "full", "format": "written", "addressee": "public"}, {"id": "US07", "c": "USA", "reg": "USA", "date": "2019-07-06", "who": "Joe Biden", "post": "Presidential candidate", "ev": "Remarks on segregationist senators", "evz": "談及種族隔離派參議員", "fmtx": "Campaign speech", "lang": "English", "link": "https://www.cbsnews.com/news/joe-biden-south-carolina-campaign-speech-former-vp-says-changed-over-political-career-senate-today-2019-07-06/", "ostat": "Partial", "estat": "Partial", "elink": "", "note": "Find full speech transcript", "evidence": "quotes", "format": "spoken", "addressee": "public"}, {"id": "US08", "c": "USA", "reg": "USA", "date": "2020-11-16", "who": "Gavin Newsom", "post": "Governor of California", "ev": "French Laundry dinner during COVID", "evz": "疫情期間出席餐廳聚會", "fmtx": "Press conference", "lang": "English", "link": "https://localnewsmatters.org/2020/11/16/newsom-says-attendance-of-napa-county-birthday-dinner-was-a-bad-mistake/", "ostat": "Partial", "estat": "Partial", "elink": "", "note": "Video of briefing available", "evidence": "quotes", "format": "spoken", "addressee": "public"}, {"id": "US09", "c": "USA", "reg": "USA", "date": "2021-02-18", "who": "Ted Cruz", "post": "US Senator", "ev": "Trip to Cancun during Texas storm", "evz": "德州風暴期間赴坎昆度假", "fmtx": "Written statement + remarks", "lang": "English", "link": "https://www.mediaite.com/news/ted-cruz-releases-statement-on-his-trip-to-cancun-amid-power-crisis-in-texas", "ostat": "Likely full", "estat": "Likely full", "elink": "", "note": "First statement blamed daughters' request", "evidence": "full", "format": "written", "addressee": "public"}, {"id": "US10", "c": "USA", "reg": "USA", "date": "2021-08-10", "who": "Andrew Cuomo", "post": "Governor of New York", "ev": "Harassment findings / resignation", "evz": "性騷擾調查及辭職", "fmtx": "Resignation speech", "lang": "English", "link": "https://www.cnn.com/TRANSCRIPTS/2108/10/ip.01.html", "ostat": "Full", "estat": "Full", "elink": "", "note": "Apology mixed with denial", "evidence": "full", "format": "spoken", "addressee": "public"}, {"id": "US11", "c": "USA", "reg": "USA", "date": "2025-10-16", "who": "Jay Jones", "post": "Democratic nominee, Virginia Attorney General", "ev": "Violent 2022 texts about a Republican speaker", "evz": "2022年暴力短訊", "fmtx": "Election debate", "lang": "English", "link": "https://www.nbcnews.com/politics/elections/virginia-attorney-general-debate-jay-jones-violent-texts-rcna237543", "ostat": "Partial", "estat": "Partial", "elink": "", "note": "“I am ashamed, I am embarrassed, and I’m sorry”; then attacked opponent over Trump. Video: RealClearPolitics. First written apology 2025-10-03", "evidence": "quotes", "format": "spoken", "addressee": "public"}, {"id": "US12", "c": "USA", "reg": "USA", "date": "2025-11-16", "who": "Marjorie Taylor Greene", "post": "US Representative", "ev": "Role in “toxic politics”", "evz": "參與「有毒政治」", "fmtx": "TV interview (CNN State of the Union)", "lang": "English", "link": "https://www.thewrap.com/marjorie-taylor-greene-apologizes-cnn-toxic-politics-fair-criticism-video/", "ostat": "Partial", "estat": "Partial", "elink": "", "note": "“I would like to say humbly I’m sorry for taking part in the toxic politics.” Prompted by host Dana Bash. Also Mediaite", "evidence": "quotes", "format": "spoken", "addressee": "public"}, {"id": "US13", "c": "USA", "reg": "USA", "date": "2025-08", "who": "Jolanda Jones", "post": "Texas state representative", "ev": "Compared redistricting plan to the Holocaust", "evz": "把重劃選區比作納粹大屠殺", "fmtx": "Written statement to Fox News Digital", "lang": "English", "link": "https://www.fox26houston.com/news/jolanda-jones-comparing-texas-redistricting-holocaust-apology", "ostat": "Partial", "estat": "Partial", "elink": "", "note": "“That was a mistake, and I apologize for it. I retract that comparison.” Original remark on Don Lemon Show; check exact date", "evidence": "quotes", "format": "written", "addressee": "public"}, {"id": "US14", "c": "USA", "reg": "USA", "date": "2025-10-20", "who": "George Santos", "post": "Former US Representative (expelled)", "ev": "Fraud conviction; after Trump commuted sentence", "evz": "欺詐定罪；特朗普減刑後", "fmtx": "TV interview (Fox News, Hannity)", "lang": "English", "link": "https://www.mediaite.com/media/tv/newly-released-george-santos-tells-sean-hannity-i-owe-you-an-apology", "ostat": "Partial", "estat": "Partial", "elink": "", "note": "“I owe you an apology, Sean. I owe the American people an apology.” Also nj.com; check date", "evidence": "quotes", "format": "spoken", "addressee": "public"}, {"id": "US15", "c": "USA", "reg": "USA", "date": "2025-05-31", "who": "Joni Ernst", "post": "US Senator (Iowa)", "ev": "“We all are going to die” reply on Medicaid cuts", "evz": "回應削減醫療補助「我們都會死」", "fmtx": "Instagram video", "lang": "English", "link": "https://www.npr.org/2025/05/31/nx-s1-5418932/we-all-are-going-to-die-ernst-joni-town-hall-iowa-senator", "ostat": "Video", "estat": "Video", "elink": "", "note": "Sarcastic “apology”: “I would like to take this opportunity to sincerely apologize…” filmed in a cemetery; stood by remarks. Also The Gazette", "evidence": "video", "format": "spoken", "addressee": "public"}, {"id": "US16", "c": "USA", "reg": "USA", "date": "2025-07", "who": "Bob Ferguson", "post": "Governor of Washington", "ev": "Invited former top aide on state plane", "evz": "邀請前高級助手乘坐州政府飛機", "fmtx": "Staff Zoom meeting (leaked audio)", "lang": "English", "link": "https://www.spokesman.com/stories/2026/apr/30/washington-gov-ferguson-agrees-to-4000-settlement-/", "ostat": "Partial", "estat": "Partial", "elink": "", "note": "Apologised to his own staff for a “pretty stupid” decision; audio leaked to Seattle Times. Ethics settlement Apr 2026 admits “a mistake”. Check date of meeting", "evidence": "quotes", "format": "spoken", "addressee": "in"}, {"id": "US17", "c": "USA", "reg": "USA", "date": "2026-08-29", "who": "Abdul El-Sayed", "post": "Democratic nominee, US Senate (Michigan)", "ev": "Comments after Temple Israel synagogue attack", "evz": "就猶太會堂襲擊的言論", "fmtx": "Speech to Michigan Jewish Democratic Caucus + remarks to reporters", "lang": "English", "link": "https://www.cbsnews.com/news/abdul-el-sayed-synagogue-attack-comments-apology/", "ostat": "Partial", "estat": "Partial", "elink": "", "note": "“To anyone who feels like my comments might have been hurtful, I’m really sorry. That was not my intention.” Also The Forward", "evidence": "quotes", "format": "spoken", "addressee": "public"}, {"id": "US18", "c": "USA", "reg": "USA", "date": "2026-04 (check)", "who": "Bob Brooks", "post": "Democratic candidate, US House (Pennsylvania 7th)", "ev": "Old pro-gun, pro-police Facebook posts", "evz": "舊日支持槍械、警察的Facebook帖文", "fmtx": "Written statement to Washington Post", "lang": "English", "link": "https://www.mediaite.com/politics/democratic-candidate-apologizes-for-pro-gun-pro-police-social-media-posts/", "ostat": "Partial", "estat": "Partial", "elink": "", "note": "“I’ve shared a few stupid things over the years, and for that I am sorry.” Check date", "evidence": "quotes", "format": "written", "addressee": "public"}, {"id": "CN01", "c": "China", "reg": "Mainland", "date": "2015-08-19", "who": "黃興國 Huang Xingguo", "post": "Tianjin acting Party secretary & mayor", "ev": "Tianjin port explosions", "evz": "天津港爆炸", "fmtx": "Press conference", "lang": "Chinese", "link": "https://www.chinanews.com.cn/m/gn/2015/08-19/7477555.shtml", "ostat": "Partial", "estat": "Partial", "elink": "https://europe.chinadaily.com.cn/2015-08/19/content_21652948.htm", "note": "Full words only in video", "evidence": "quotes", "format": "spoken", "addressee": "public"}, {"id": "CN02", "c": "China", "reg": "Mainland", "date": "2020-01-26", "who": "王曉東 Wang Xiaodong", "post": "Governor of Hubei", "ev": "Early COVID-19 response", "evz": "新冠疫情初期應對", "fmtx": "Press conference", "lang": "Chinese", "link": "https://www.thepaper.cn/newsDetail_forward_5649786", "ostat": "Partial", "estat": "Partial", "elink": "https://www.malaymail.com/news/world/2020/01/27/anger-mounts-over-government-response-at-epidemic-epicentre/1831921", "note": "Says 痛心、內疚、自責 — no word 道歉", "evidence": "quotes", "format": "spoken", "addressee": "public"}, {"id": "CN03", "c": "China", "reg": "Mainland", "date": "2024-01-25", "who": "徐鴻 Xu Hong", "post": "Mayor of Xinyu", "ev": "Xinyu building fire (39 dead)", "evz": "新余火災", "fmtx": "Press conference", "lang": "Chinese", "link": "https://m.thepaper.cn/newsDetail_forward_26141005", "ostat": "Video", "estat": "Partial (check)", "elink": "https://hongkongfp.com/2024/01/25/12-held-over-fire-in-chinas-jiangxi-that-killed-dozens-state-media", "note": "Collective apology on behalf of city government", "evidence": "video", "format": "spoken", "addressee": "public"}, {"id": "CN04", "c": "China", "reg": "Hong Kong", "date": "2012-03-01", "who": "曾蔭權 Donald Tsang", "post": "Chief Executive", "ev": "Accepting tycoons' hospitality", "evz": "接受富豪款待", "fmtx": "LegCo Q&A session", "lang": "Chinese (Cantonese)", "link": "https://www.legco.gov.hk/yr11-12/chinese/counmtg/floor/cm0301-confirm-ec.pdf", "ostat": "Full (check)", "estat": "Partial", "elink": "https://chinanewsview.blogspot.com/2012/03/hks-chief-executive-apologizes-to.html", "note": "Official LegCo record; check this is the right file for the CE session", "evidence": "full", "format": "spoken", "addressee": "public"}, {"id": "CN05", "c": "China", "reg": "Hong Kong", "date": "2019-06-16", "who": "林鄭月娥 Carrie Lam", "post": "Chief Executive", "ev": "Extradition bill (written statement)", "evz": "修例風波（書面聲明）", "fmtx": "Government statement", "lang": "Chinese", "link": "https://www.info.gov.hk/gia/general/201906/16/P2019061600803.htm", "ostat": "Full (check)", "estat": "Partial", "elink": "https://hongkongfp.com/2019/06/16/breaking-hong-kong-leader-carrie-lam-apologises-crowds-occupy-roads-demanding-resign-extradition-debacle/", "note": "Official press release; check Chinese/English version", "evidence": "full", "format": "written", "addressee": "public"}, {"id": "CN06", "c": "China", "reg": "Hong Kong", "date": "2019-06-18", "who": "林鄭月娥 Carrie Lam", "post": "Chief Executive", "ev": "Extradition bill (press conference)", "evz": "修例風波（記者會）", "fmtx": "Press conference", "lang": "Chinese (Cantonese)", "link": "https://www.info.gov.hk/gia/general/201906/18/P2019061800809.htm", "ostat": "Full", "estat": "Full", "elink": "https://www.info.gov.hk/gia/general/201906/18/P2019061800812p.htm", "note": "Official Chinese and English versions", "evidence": "full", "format": "spoken", "addressee": "public"}, {"id": "CN07", "c": "China", "reg": "Taiwan", "date": "2016-08-01", "who": "蔡英文 Tsai Ing-wen", "post": "President", "ev": "State apology to Indigenous peoples", "evz": "向原住民族道歉", "fmtx": "Official ceremony speech", "lang": "Chinese", "link": "https://indigenous-justice.president.gov.tw/Page/16", "ostat": "Full", "estat": "Full", "elink": "https://indigenous-justice.president.gov.tw/EN/Page/42", "note": "Official Chinese and English texts", "evidence": "full", "format": "spoken", "addressee": "public"}, {"id": "CN08", "c": "China", "reg": "Taiwan", "date": "2018-11-24", "who": "蔡英文 Tsai Ing-wen", "post": "President & DPP chair", "ev": "Local election defeat; resigns as party chair", "evz": "九合一敗選辭黨主席", "fmtx": "Speech", "lang": "Chinese", "link": "", "ostat": "To find", "estat": "Partial", "elink": "https://www.globalsecurity.org/wmd/library/news/taiwan/2018/taiwan-181124-cna01.htm", "note": "CNA English report", "evidence": "second", "format": "spoken", "addressee": "public"}, {"id": "CN09", "c": "China", "reg": "Taiwan", "date": "2021-04-02", "who": "林佳龍 Lin Chia-lung", "post": "Minister of Transportation", "ev": "Taroko Express derailment", "evz": "太魯閣號出軌", "fmtx": "Press conference", "lang": "Chinese", "link": "https://www.cna.com.tw/news/firstnews/202104025004.aspx", "ostat": "Partial", "estat": "Partial", "elink": "https://www.taipeitimes.com/News/taiwan/archives/2021/04/05/2003755110", "note": "Later resigned", "evidence": "quotes", "format": "spoken", "addressee": "public"}, {"id": "CN10", "c": "China", "reg": "Taiwan", "date": "2024-08-29", "who": "柯文哲 Ko Wen-je", "post": "TPP chairman", "ev": "Political donation accounts", "evz": "政治獻金假帳", "fmtx": "Press conference", "lang": "Chinese", "link": "https://www.cna.com.tw/news/aipl/202408290269.aspx", "ostat": "Partial", "estat": "Partial", "elink": "https://focustaiwan.tw/politics/202408290013", "note": "Full words only in video", "evidence": "quotes", "format": "spoken", "addressee": "public"}, {"id": "RU01", "c": "Russia", "reg": "Russia", "date": "2018-03-27", "who": "Aman Tuleyev 阿曼·圖列耶夫", "post": "Governor of Kemerovo", "ev": "Mall fire — apology to Putin", "evz": "購物中心火災（向普京道歉）", "fmtx": "Televised meeting", "lang": "Russian", "link": "", "ostat": "To find", "estat": "Partial", "elink": "https://meduza.io/en/brief/2018/03/27/the-real-russia-today", "note": "Apologised to the President, not to victims", "evidence": "second", "format": "spoken", "addressee": "up"}, {"id": "RU02", "c": "Russia", "reg": "Russia", "date": "2018-03-27", "who": "Sergei Tsivilev 齊維廖夫", "post": "Vice-governor of Kemerovo", "ev": "Mall fire — kneeling apology to crowd", "evz": "購物中心火災（下跪道歉）", "fmtx": "Spoken, in public", "lang": "Russian", "link": "https://meduza.io/video/2018/03/27/vitse-gubernator-kuzbassa-na-kolenyah-poprosil-proscheniya-za-pozhar-v-zimney-vishne", "ostat": "Video", "estat": "Partial", "elink": "https://www.themoscowtimes.com/2018/03/27/russian-official-apologizes-to-protesters-on-knees-after-dozens-die-shopping-mall-fire-a60957", "note": "Non-verbal act central", "evidence": "video", "format": "spoken", "addressee": "public"}, {"id": "RU03", "c": "Russia", "reg": "Russia", "date": "2018-11-05", "who": "Olga Glatskikh 格拉茨基赫", "post": "Head of youth policy, Sverdlovsk region", "ev": "“The state didn't ask you to be born” remark", "evz": "「國家沒有叫你出生」言論", "fmtx": "Video statement", "lang": "Russian", "link": "https://meduza.io/news/2018/11/06/uralskaya-chinovnitsa-izvinilas-za-slova-o-tom-chto-gosudarstvo-nichego-ne-dolzhno-molodezhi", "ostat": "Partial", "estat": "None", "elink": "", "note": "Later resigned", "evidence": "quotes", "format": "spoken", "addressee": "public"}, {"id": "RU04", "c": "Russia", "reg": "Russia", "date": "2019-07-02", "who": "Alexander Uss 烏斯", "post": "Governor of Krasnoyarsk", "ev": "Rude reply to a resident", "evz": "對居民出言不遜", "fmtx": "Private apology, reported", "lang": "Russian", "link": "https://www.newsru.com/russia/02Jul2019/uss_sorry.html", "ostat": "Reported", "estat": "None", "elink": "", "note": "Only the resident's account; weak", "evidence": "second", "format": "second", "addressee": "public"}, {"id": "RU05", "c": "Russia", "reg": "Russia", "date": "2020-09", "who": "Maria Zakharova 扎哈羅娃", "post": "Foreign Ministry spokesperson", "ev": "Facebook post mocking Serbian president", "evz": "嘲諷塞爾維亞總統的帖文", "fmtx": "Facebook post", "lang": "Russian", "link": "https://360.ru/news/obschestvo/zaharova-razjasnila-post-o-vuchiche-posle-kritiki/", "ostat": "Partial", "estat": "None", "elink": "", "note": "Framed as “misunderstood”", "evidence": "quotes", "format": "written", "addressee": "public"}, {"id": "RU06", "c": "Russia", "reg": "Russia", "date": "2020-09-10", "who": "Vladimir Putin 普京", "post": "President", "ev": "Apology to Serbian president for Zakharova's post", "evz": "就扎哈羅娃帖文向塞爾維亞總統道歉", "fmtx": "Phone call, reported", "lang": "Russian", "link": "https://www.rbc.ru/politics/10/09/2020/5f5a7c2a9a7947a647f52c36", "ostat": "Reported", "estat": "None", "elink": "", "note": "Reported by Vučić; confirmed by Peskov", "evidence": "second", "format": "second", "addressee": "out"}, {"id": "RU07", "c": "Russia", "reg": "Russia", "date": "2022-01-13", "who": "Former Ingush official 前印古什官員", "post": "Former regional official", "ev": "Apology to Ramzan Kadyrov", "evz": "向卡德羅夫道歉", "fmtx": "Video statement", "lang": "Russian", "link": "https://www.rbc.ru/society/13/01/2022/61e008c49a7947156a5c1d9b", "ostat": "Video", "estat": "None", "elink": "", "note": "Example of a forced public apology", "evidence": "video", "format": "spoken", "addressee": "up"}, {"id": "RU08", "c": "Russia", "reg": "Russia", "date": "2022-02-27", "who": "Oleg Anisimov 阿尼西莫夫", "post": "Head of Russian delegation, UN IPCC", "ev": "Apology for invasion of Ukraine", "evz": "為入侵烏克蘭道歉", "fmtx": "Closed online meeting, reported", "lang": "Russian / English", "link": "", "ostat": "Reported", "estat": "Partial", "elink": "https://m.washingtontimes.com/news/2022/feb/28/russian-panelist-climate-change-conference-apologi/", "note": "Scientist-official, not a politician; personal view", "evidence": "second", "format": "second", "addressee": "public"}, {"id": "RU09", "c": "Russia", "reg": "Russia", "date": "2024-12-28", "who": "Vladimir Putin 普京", "post": "President", "ev": "Azerbaijan Airlines crash — apology to Aliyev", "evz": "阿塞拜疆航空墜機（向阿利耶夫道歉）", "fmtx": "Kremlin phone-call readout", "lang": "Russian", "link": "https://www.dp.ru/a/2024/12/28/putin-izvinilsja-pered-alievim", "ostat": "Partial (find kremlin.ru)", "estat": "Partial", "elink": "https://www.aljazeera.com/news/2024/12/28/putin-apologises-to-azerbaijans-president-over-tragic-plane-crash", "note": "Written by Kremlin press service, third person. Extra source: Página12 (Spanish) https://grupooctubre-pagina12-prod.web.arc-cdn.net/793453-putin-pidio-disculpas-al-presidente-de-azerbaiyan-por-el-avi/", "evidence": "quotes", "format": "second", "addressee": "out"}, {"id": "RU10", "c": "Russia", "reg": "Russia", "date": "2025-10-15", "who": "Vyacheslav Fedorishchev 費多里謝夫", "post": "Governor of Samara", "ev": "Swearing at district head while firing him", "evz": "粗口辱罵並解僱區長", "fmtx": "Radio interview (Radio RBC)", "lang": "Russian", "link": "https://rg.ru/2025/10/15/samarskij-gubernator-fedorishchev-izvinilsia-za-grubost-pri-uvolnenii-glavy-rajona.html", "ostat": "Partial", "estat": "None", "elink": "", "note": "Apologised to residents “for the form of delivery, but the substance remains the substance” (но суть остается сутью); dismissal kept. Also: Fontanka https://www.fontanka.ru/2025/10/15/76076662/ ; RT https://russiatoday.ru/russia/news/1546942-gubernator-fedorischev-uvolnenie (says he apologised to witnesses); RTVI", "evidence": "quotes", "format": "spoken", "addressee": "public"}, {"id": "RU11", "c": "Russia", "reg": "Russia", "date": "2025-01-13", "who": "Sergei Uraikin 烏萊金", "post": "Deputy Minister of Education, Krasnodar Krai", "ev": "Swore at bird-rescue volunteers in Anapa", "evz": "在阿納帕粗口辱罵救鳥義工", "fmtx": "Telegram post", "lang": "Russian", "link": "https://ki-news.ru/news/zamministra-kubani-urajkin-izvinilsya-za-rezkie-slova-v-adres-volonterov/", "ostat": "Partial", "estat": "None", "elink": "", "note": "Blames “continuous tension”; “in the heat of the tasks we didn’t understand each other” (shared blame). Russian report: Meduza https://meduza.io/news/2025/01/13/u-vas-vseh-v-poryadke-s-golovoy-krasnodarskiy-chinovnik-nakrichal-matom-na-volonterov-spasayuschih-ptits-on-ob-yasnil-eto-nepreryvnym-napryazheniem", "evidence": "quotes", "format": "written", "addressee": "public"}, {"id": "RU12", "c": "Russia", "reg": "Russia", "date": "2025-10-09", "who": "Vladimir Putin 普京", "post": "President", "ev": "AZAL plane crash — face-to-face apology to Aliyev in Dushanbe", "evz": "阿塞拜疆航空墜機（在杜尚別當面向阿利耶夫道歉）", "fmtx": "Meeting, on camera", "lang": "Russian", "link": "", "ostat": "Partial", "estat": "Partial", "elink": "https://www.arabnews.com/world/putin-tells-azerbaijans-aliyev-how-russian-air-defenses-downed-a-passenger-plane-2618302", "note": "Second apology for same event as RU09; now admits Russian air defence role and promises compensation. Also Al Jazeera; Türkiye Gazetesi (live broadcast)", "evidence": "quotes", "format": "spoken", "addressee": "out"}];
+const CN={USA:{en:"United States",zh:"美國",v:"--us"},China:{en:"China",zh:"中國",v:"--cn"},Russia:{en:"Russia",zh:"俄羅斯",v:"--ru"}};
+const LENS={
+ evidence:{cats:[["full","Full text","全文","--e1","--e1i"],["quotes","Quotes only","只有引述","--e2","--e2i"],["video","Video only","只有影片","--e3","--e3i"],["second","Second-hand / not found","轉述／未找到","--e4","--e4i"]],
+  claim:{en:"We hold a full text for 8 of 18 US apologies, 4 of 10 Chinese, and 0 of 12 Russian.",zh:"美國 18 篇中有 8 篇有全文，中國 10 篇中有 4 篇，俄羅斯 12 篇中一篇都沒有。"}},
+ format:{cats:[["spoken","Spoken by the speaker","本人親口說","--v3","--v3i"],["written","Written or posted","書面／網上發布","--v2","--v2i"],["second","Reported by someone else","由別人轉述","--v1","--v1i"]],
+  claim:{en:"4 of 12 Russian apologies are known only through someone else’s report. No US or Chinese apology is.",zh:"俄羅斯 12 篇中有 4 篇道歉只靠別人轉述才為人所知，美國和中國一篇都沒有。"}},
+ addressee:{cats:[["public","To the public or victims","向公眾或受害者","--v3","--v3i"],["up","Upward, to a superior","向上：向上級","--v1","--v1i"],["out","Outward, to a foreign leader","向外：向外國領袖","--v2","--v2i"],["in","Inward, to own staff","向內：向自己下屬","--e2","--e2i"]],
+  claim:{en:"27 of 28 US and Chinese apologies face the public. 5 of 12 Russian apologies face a person with power.",zh:"美國和中國 28 篇道歉中有 27 篇面向公眾；俄羅斯 12 篇中有 5 篇面向有權力的人。"},badge:{en:"Sample check: 100%",zh:"抽樣核對：100%"}}
+};
+let lang="en",lens="evidence",sel="RU01";
+const $=id=>document.getElementById(id);
+const t=(en,zh)=>lang==="zh"?zh:en;
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+function catOf(r){return LENS[lens].cats.find(c=>c[0]===r[lens])}
+function render(){
+  const L=LENS[lens];
+  $("claim").innerHTML=t(L.claim.en,L.claim.zh)+(L.badge?`<small>${t(L.badge.en,L.badge.zh)}</small>`:"");
+  $("legend").innerHTML=L.cats.map(c=>`<span><i style="background:var(${c[3]})"></i>${t(c[1],c[2])}</span>`).join("");
+  const g=$("grid");g.innerHTML="";
+  for(const k of ["USA","China","Russia"]){
+    const rs=DATA.filter(r=>r.c===k).slice().sort((a,b)=>L.cats.findIndex(c=>c[0]===a[lens])-L.cats.findIndex(c=>c[0]===b[lens])||a.id.localeCompare(b.id));
+    const row=document.createElement("div");row.className="row";
+    const main=L.cats[0][0];const n=rs.filter(r=>r[lens]===main).length;
+    row.innerHTML=`<span class="cname"><i style="background:var(${CN[k].v})"></i>${t(CN[k].en,CN[k].zh)}</span><div class="tiles"></div><span class="count" title="${t(L.cats[0][1],L.cats[0][2])}">${n}/${rs.length}</span>`;
+    const tl=row.querySelector(".tiles");
+    for(const r of rs){const c=catOf(r);const b=document.createElement("button");
+      b.className="tile"+(r[lens]==="second"?" dashed":"");b.style.background=`var(${c[3]})`;b.style.color=`var(${c[4]})`;
+      b.textContent=r.id;b.setAttribute("aria-pressed",r.id===sel);b.setAttribute("aria-label",`${r.id} ${r.who}: ${t(c[1],c[2])}`);
+      b.onclick=()=>{sel=r.id;render()};
+      b.onmousemove=e=>tip(e,`<b>${r.id} · ${r.who}</b><br>${t(r.ev,r.evz)} · ${r.date}<br>${t(c[1],c[2])}`);b.onmouseleave=hide;
+      tl.appendChild(b)}
+    g.appendChild(row)}
+  detail();table();
+}
+function detail(){
+  const r=DATA.find(x=>x.id===sel);const c=LENS;
+  const lab=(L,key)=>{const cc=LENS[L].cats.find(z=>z[0]===r[L]);return t(cc[1],cc[2])};
+  const link=(u,txt)=>u?`<a href="${u}" target="_blank" rel="noopener">${txt}</a>`:`<span style="color:var(--muted)">${t("not found yet","未找到")}</span>`;
+  $("detail").innerHTML=`<div><span class="chip">${r.id}</span> <span class="chip">${t(CN[r.c].en,CN[r.c].zh)} · ${r.reg}</span>
+   <p class="who" style="margin-top:.5rem">${r.who}</p><p style="color:var(--ink2)">${r.post}</p>
+   <p style="margin-top:.5rem">${t(r.ev,r.evz)} · ${r.date}</p><p style="color:var(--ink2);font-size:.9rem;margin-top:.3rem">${r.note||""}</p></div>
+   <dl><dt>${t("Format","形式")}</dt><dd>${r.fmtx} (${lab("format")})</dd>
+   <dt>${t("Said to","對象")}</dt><dd>${lab("addressee")}</dd>
+   <dt>${t("Original","原文")}</dt><dd>${r.lang} · ${r.ostat} · ${link(r.link,t("open source","打開來源"))}</dd>
+   <dt>${t("English","英文版")}</dt><dd>${r.estat} · ${r.elink?link(r.elink,t("open","打開")):(r.c==="USA"?t("same as original","與原文相同"):link("",""))}</dd></dl>`;
+}
+function table(){
+  const lab=(L,v)=>{const cc=LENS[L].cats.find(z=>z[0]===v);return t(cc[1],cc[2])};
+  $("table").innerHTML=`<tr><th>ID</th><th>${t("Date","日期")}</th><th>${t("Politician","政治人物")}</th><th>${t("Event","事件")}</th><th>${t("Evidence","原文")}</th><th>${t("Reached public","傳播")}</th><th>${t("Said to","對象")}</th></tr>`+
+   DATA.map(r=>`<tr><td>${r.id}</td><td>${r.date}</td><td>${r.who}</td><td>${t(r.ev,r.evz)}</td><td>${lab("evidence",r.evidence)}</td><td>${lab("format",r.format)}</td><td>${lab("addressee",r.addressee)}</td></tr>`).join("");
+}
+function tip(e,h){const el=$("tip");el.innerHTML=h;el.hidden=false;const x=Math.min(e.clientX+14,innerWidth-270);el.style.left=x+"px";el.style.top=(e.clientY+14)+"px"}
+function hide(){$("tip").hidden=true}
+function timeline(){
+  const s=$("tl"),W=900,Y0=2011,Y1=2026,N=Y1-Y0+1,CW=W/N,SQ=30,ST=34,BASE=338;
+  const cx=y=>(y-Y0+.5)*CW;
+  const order={USA:0,China:1,Russia:2};
+  let h=`<line x1="0" x2="${W}" y1="${BASE+3}" y2="${BASE+3}" class="base"/>`;
+  const by={};DATA.forEach(r=>{const y=+r.date.slice(0,4);(by[y]=by[y]||[]).push(r)});
+  for(let y=Y0;y<=Y1;y++){
+    const rs=(by[y]||[]).slice().sort((a,b)=>order[a.c]-order[b.c]||a.date.localeCompare(b.date));
+    h+=`<text class="yr" x="${cx(y)}" y="${BASE+24}" text-anchor="middle">${y}</text>`;
+    if(rs.length)h+=`<text class="n" x="${cx(y)}" y="${BASE-rs.length*ST-6}" text-anchor="middle">${rs.length}</text>`;
+    rs.forEach((r,i)=>{h+=`<rect class="sq" data-id="${r.id}" x="${(cx(y)-SQ/2).toFixed(1)}" y="${BASE-(i+1)*ST+ (ST-SQ)}" width="${SQ}" height="${SQ}" rx="5" fill="var(${CN[r.c].v})"${r.id===sel?' stroke="var(--ink)" stroke-width="3"':''}></rect>`});
+  }
+  const top=y=>BASE-((by[y]||[]).length)*ST-22;
+  // annotation: Kemerovo 2018
+  const k=cx(2018);h+=`<path class="lead" d="M${k-6},${top(2018)-26} L${k},${top(2018)-8}"/>`+
+    `<text class="ann" x="${k-10}" y="${top(2018)-44}" text-anchor="end">${t("27 Mar 2018 · Kemerovo fire","2018年3月27日 · 克麥羅沃火災")}</text>`+
+    `<text class="ann2" x="${k-10}" y="${top(2018)-28}" text-anchor="end">${t("one apology up to Putin, one on the knees","一個向普京道歉，一個下跪道歉")}</text>`;
+  // annotation: 2025
+  const q=cx(2025);h+=`<path class="lead" d="M${q-26},${top(2025)+40} L${q-18},${top(2025)+40}"/>`+
+    `<text class="ann" x="${q-30}" y="${top(2025)+36}" text-anchor="end">${t("2025 · the busiest year","2025 · 最多道歉的一年")}</text>`+
+    `<text class="ann2" x="${q-30}" y="${top(2025)+52}" text-anchor="end">${t("9 apologies, incl. Putin to Aliyev in person","9 篇，包括普京當面向阿利耶夫道歉")}</text>`;
+  s.innerHTML=h;
+  s.querySelectorAll("rect.sq").forEach(c=>{const r=DATA.find(x=>x.id===c.dataset.id);
+    c.addEventListener("mousemove",e=>tip(e,`<b>${r.id} · ${r.who}</b><br>${t(r.ev,r.evz)} · ${r.date}`));c.addEventListener("mouseleave",hide);
+    c.addEventListener("click",()=>{sel=r.id;render();timeline();$("explore").scrollIntoView({behavior:"smooth"})})});
+}
+function setLang(l){lang=l;document.documentElement.classList.toggle("lang-zh",l==="zh");document.documentElement.classList.toggle("lang-en",l==="en");
+  document.documentElement.lang=l==="zh"?"zh-Hant":"en";$("btn-en").setAttribute("aria-pressed",l==="en");$("btn-zh").setAttribute("aria-pressed",l==="zh");
+  try{localStorage.setItem("lang",l)}catch(e){};render();timeline()}
+document.querySelectorAll(".lens").forEach(b=>b.onclick=()=>{lens=b.dataset.lens;document.querySelectorAll(".lens").forEach(x=>x.setAttribute("aria-pressed",x===b));render()});
+$("btn-en").onclick=()=>setLang("en");$("btn-zh").onclick=()=>setLang("zh");
+let start="en";try{start=localStorage.getItem("lang")||"en"}catch(e){}
+if(location.hash==="#zh")start="zh";
+setLang(start);
+</script>
+
+</body>
+</html>
